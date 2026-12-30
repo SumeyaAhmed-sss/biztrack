@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * BizTrack design tokens.
+ * Canvas (grey-green) holds the sidebar and page; white surfaces hold content.
+ * One brand colour — ledger green — marks primary actions and money in.
+ * Amber = needs attention, red = loss / destructive. Nothing else is coloured.
+ */
+:root {
+  --canvas: #f2f3f1;
+  --background: #f2f3f1;
+  --foreground: #191c1a;
+  --card: #ffffff;
+  --card-foreground: #191c1a;
+  --popover: #ffffff;
+  --popover-foreground: #191c1a;
+  --primary: #145c47;
+  --primary-hover: #0f4a39;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eae6;
+  --secondary-foreground: #191c1a;
+  --muted: #eef0ec;
+  --muted-foreground: #5f6762;
+  --accent: #e8eae6;
+  --accent-foreground: #191c1a;
+  --destructive: #b42318;
+  --destructive-foreground: #b42318;
+  --success: #1c7a4c;
+  --success-soft: #e2f2e8;
+  --warning: #9a5a06;
+  --warning-soft: #fdf1dc;
+  --danger-soft: #fbe7e5;
+  --border: #e1e3df;
+  --input: #d3d7d2;
+  --ring: #145c47;
+  --chart-1: #145c47;
+  --chart-2: #a8802f;
+  --chart-3: #6b8f83;
+  --chart-4: #a9b8b0;
+  --chart-5: #3f4a45;
+  --radius: 0.75rem;
+  --sidebar: #f2f3f1;
+  --sidebar-foreground: #303633;
+  --sidebar-primary: #145c47;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #191c1a;
+  --sidebar-border: #e1e3df;
+  --sidebar-ring: #145c47;
+  --shadow-card: 0 0 0 1px rgb(25 28 26 / 0.07), 0 1px 2px rgb(25 28 26 / 0.06);
+  --shadow-raised: 0 0 0 1px rgb(25 28 26 / 0.08), 0 8px 24px -6px rgb(25 28 26 / 0.16);
+}
+
+.dark {
+  --canvas: #141715;
+  --background: #141715;
+  --foreground: #e8ebe7;
+  --card: #1c201d;
+  --card-foreground: #e8ebe7;
+  --popover: #222723;
+  --popover-foreground: #e8ebe7;
+  --primary: #5cc49c;
+  --primary-hover: #74d1ad;
+  --primary-foreground: #0c2219;
+  --secondary: #272c28;
+  --secondary-foreground: #e8ebe7;
+  --muted: #232824;
+  --muted-foreground: #9aa29c;
+  --accent: #272c28;
+  --accent-foreground: #e8ebe7;
+  --destructive: #f0786b;
+  --destructive-foreground: #f0786b;
+  --success: #6fd1a4;
+  --success-soft: #173126;
+  --warning: #f0b45b;
+  --warning-soft: #33270f;
+  --danger-soft: #3a1c19;
+  --border: #2c322e;
+  --input: #363d38;
+  --ring: #5cc49c;
+  --chart-1: #5cc49c;
+  --chart-2: #d6b06a;
+  --chart-3: #87a99d;
+  --chart-4: #5a6660;
+  --chart-5: #c9d1cc;
+  --sidebar: #141715;
+  --sidebar-foreground: #c3c9c4;
+  --sidebar-primary: #5cc49c;
+  --sidebar-primary-foreground: #0c2219;
+  --sidebar-accent: #222723;
+  --sidebar-accent-foreground: #e8ebe7;
+  --sidebar-border: #2c322e;
+  --sidebar-ring: #5cc49c;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Money and counts: tabular figures so columns line up. */
+  .figure {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Loading states: fade in, and a bar that slides across its track. */
+.loading-in {
+  animation: loading-in 200ms ease-out both;
+}
+.loading-slide {
+  animation: loading-slide 1.2s ease-in-out infinite;
+}
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes loading-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,22 @@
+node_modules
+.DS_Store
+dist
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+
+# dotenv environment variable files
+.env.*
+!.env.example
+
+# BizTrack local storage (receipts, backups)
+storage/
+
+# Vercel CLI output and link
+.vercel
+
+# Old Cloudflare local secrets
+.dev.vars*

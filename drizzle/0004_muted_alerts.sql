@@ -1,0 +1,1 @@
+ALTER TABLE "businesses" ADD COLUMN "muted_alerts" text[] DEFAULT '{}'::text[] NOT NULL;
